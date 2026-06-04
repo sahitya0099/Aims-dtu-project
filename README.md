@@ -165,6 +165,8 @@ agent.run_research(query, config)
 
 ## 🖥️ Browser Demo (Streamlit)
 
+Live app: https://aims-dtu-project-4eycmsannovngp9cqy8msv.streamlit.app/
+
 ```bash
 streamlit run app.py
 ```

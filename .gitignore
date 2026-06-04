@@ -22,6 +22,11 @@ eval/
 
 # Streamlit
 .streamlit/secrets.toml
+streamlit.*.log
+
+# Local tooling/runtime artifacts
+uv-bin/
+uv.zip
 
 # IDE
 .vscode/

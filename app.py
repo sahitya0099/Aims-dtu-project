@@ -209,7 +209,6 @@ with tab_ablation:
 # TAB 3: Corpus Browser
 with tab_corpus:
     st.header("Corpus Explorer")
-    load_system()
     
     if os.path.exists("corpus.json"):
         with open("corpus.json", 'r', encoding='utf-8') as f:
@@ -231,4 +230,8 @@ with tab_corpus:
                 st.markdown(f"**Abstract:** {paper['abstract']}")
                 st.markdown(f"[View arXiv Page](https://arxiv.org/abs/{paper['id']})")
     else:
-        st.info("Corpus is empty. Run scraper to populate.")
+        st.info("Corpus is empty. Build it before browsing papers.")
+        if st.button("Build Corpus"):
+            with st.spinner("Scraping corpus from arXiv API (Jan 2024 - Apr 2026)..."):
+                run_scraper(limit_pdfs=5)
+            st.rerun()
